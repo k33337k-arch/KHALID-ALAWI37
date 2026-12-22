@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام احتساب نسب الإتقان والتدني | مدرسة وادي بني جابر (١-١٢)</title>
+    <!-- استدعاء خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7fa',
+                            100: '#dcedf5',
+                            200: '#badceb',
+                            500: '#2d7da1',
+                            600: '#1f6485',
+                            700: '#1a4f6b',
+                            800: '#163f55',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f7f9;
+            color: #1e293b;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .official-header {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border-bottom: 2px solid #1f6485 !important;
+                box-shadow: none !important;
+            }
+            .official-header * {
+                color: #0f172a !important;
+            }
+            .card-print {
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- حاوية الإشعارات المخصصة -->
+    <div id="toast-container" class="no-print fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- الترويسة الرسمية -->
+    <header class="official-header bg-gradient-to-l from-brand-700 via-brand-600 to-brand-500 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-medium text-brand-100 leading-relaxed">
+                            سلطنة عُمان - وزارة التعليم
+                            <br class="hidden sm:inline">
+                            المديرية العامة للتعليم بمحافظة جنوب الشرقية - <span class="font-bold text-white">مدرسة وادي بني جابر (١-١٢)</span>
+                        </p>
+                        <h1 class="text-xl sm:text-2xl font-extrabold mt-1 tracking-tight">نظام احتساب نسب الإتقان والتدني</h1>
+                    </div>
+                </div>
+                <div class="no-print text-xs bg-white/15 border border-white/20 rounded-xl px-3.5 py-2 text-brand-50">
+                    وفق آلية دائرة الإشراف التربوي
+                    <div class="flex items-center justify-center sm:justify-start gap-1.5 mt-1 text-emerald-200 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                        حفظ تلقائي مفعّل
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- شريط التبويبات الرئيسية -->
+        <nav class="no-print bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-6" role="tablist">
+            <button type="button" onclick="switchTab(1)" id="tab-btn-1"
+                class="tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all bg-brand-600 text-white shadow-sm">
+                <span>١. المادة (المستوى الفردي)</span>
+            </button>
+            <button type="button" onclick="switchTab(2)" id="tab-btn-2"
+                class="tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-slate-600 hover:bg-brand-50 hover:text-brand-700">
+                <span>٢. متوسط المواد المتشعبة</span>
+            </button>
+            <button type="button" onclick="switchTab(3)" id="tab-btn-3"
+                class="tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-slate-600 hover:bg-brand-50 hover:text-brand-700">
+                <span>٣. الصف والمدرسة</span>
+            </button>
+        </nav>
+
+        <!-- =========================================================
+             التبويب (1): نسبة الإتقان والتدني للمادة (المستوى الفردي)
+        ========================================================== -->
+        <section id="tab-panel-1" class="tab-panel active">
+            <!-- بيانات المعلم والمادة -->
+            <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 mb-5">
+                <h2 class="text-base sm:text-lg font-bold text-brand-800 flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
+                    <span class="w-2.5 h-6 bg-brand-600 rounded-full inline-block"></span>
+                    بيانات المعلم والمادة
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">اسم المعلم / المعلمة</label>
+                        <input type="text" id="t1-teacher" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="أدخل الاسم الثلاثي">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">المادة الدراسية</label>
+                        <input type="text" id="t1-subject" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" placeholder="مثال: اللغة العربية">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">الصف الدراسي</label>
+                        <select id="t1-grade" data-save onchange="updateThresholdBanner()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none">
+                            <option value="5">الصف الخامس</option>
+                            <option value="6">الصف السادس</option>
+                            <option value="7">الصف السابع</option>
+                            <option value="8">الصف الثامن</option>
+                            <option value="9">الصف التاسع</option>
+                            <option value="10">الصف العاشر</option>
+                            <option value="11">الصف الحادي عشر</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">الفصل الدراسي</label>
+                        <select id="t1-semester" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none">
+                            <option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option>
+                            <option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">العام الدراسي</label>
+                        <input type="text" id="t1-year" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none" value="2026 / 2027 م">
+                    </div>
+                </div>
+
+                <!-- شريطا نسبة الإتقان والتدني التلقائيان -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center gap-3 text-emerald-900">
+                        <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <p class="text-xs sm:text-sm font-bold" id="threshold-text">
+                            نسبة الإتقان هي (30 درجة فأعلى من أصل 40) في الاختبار النهائي (الدور الأول).
+                        </p>
+                    </div>
+                    <div class="rounded-xl bg-orange-50 border border-orange-200 px-4 py-3 flex items-center gap-3 text-orange-900">
+                        <svg class="w-5 h-5 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <p class="text-xs sm:text-sm font-bold" id="low-threshold-text">
+                            نسبة التدني هي (أقل من 30 درجة من أصل 40) في الاختبار النهائي (الدور الأول).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقتا الإتقان والتدني -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- بطاقة الإتقان -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-emerald-200 overflow-hidden flex flex-col">
+                    <div class="bg-emerald-50 border-b border-emerald-100 px-5 py-3.5 flex items-center justify-between">
+                        <h3 class="font-bold text-emerald-800 text-base">بطاقة نسبة الإتقان (الإجادة)</h3>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-lg">(الحاصلين ÷ الإجمالي) × 100</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">العدد الإجمالي لطلبة الصف</label>
+                                <input type="number" min="0" id="t1-total-mastery" data-save oninput="syncTotalToLow(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold text-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none" placeholder="0">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">عدد الطلبة الحاصلين على درجة الإتقان</label>
+                                <input type="number" min="0" id="t1-achieved" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold text-emerald-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none" placeholder="0">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="calculateMastery()" class="no-print w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            احسب نسبة الإتقان
+                        </button>
+
+                        <div class="rounded-xl bg-emerald-50/70 border border-emerald-100 p-4">
+                            <div class="flex items-end justify-between mb-2">
+                                <span class="text-xs font-bold text-emerald-800">نسبة الإتقان المحققة</span>
+                                <span id="t1-mastery-result" class="text-3xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-emerald-200/70 rounded-full overflow-hidden">
+                                <div id="t1-mastery-bar" class="progress-bar-fill h-full bg-emerald-600 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة التدني -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-orange-200 overflow-hidden flex flex-col">
+                    <div class="bg-orange-50 border-b border-orange-100 px-5 py-3.5 flex items-center justify-between">
+                        <h3 class="font-bold text-orange-800 text-base">بطاقة نسبة التدني</h3>
+                        <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2.5 py-1 rounded-lg">(المتدنين ÷ الإجمالي) × 100</span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">العدد الإجمالي (مرتبط تلقائياً)</label>
+                                <input type="number" min="0" id="t1-total-low" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold text-slate-800 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none" placeholder="0">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">عدد الطلبة المتدنين</label>
+                                <input type="number" min="0" id="t1-low" data-save class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold text-orange-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none" placeholder="0">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="calculateLow()" class="no-print w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition">
+                            احسب نسبة التدني
+                        </button>
+
+                        <div class="rounded-xl bg-orange-50/70 border border-orange-100 p-4">
+                            <div class="flex items-end justify-between mb-2">
+                                <span class="text-xs font-bold text-orange-800">نسبة التدني المسجلة</span>
+                                <span id="t1-low-result" class="text-3xl font-extrabold text-orange-600 tabular-nums">0.00%</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-orange-200/70 rounded-full overflow-hidden">
+                                <div id="t1-low-bar" class="progress-bar-fill h-full bg-orange-500 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم للتبويب 1 -->
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
+                <button type="button" onclick="printReportPDF()" class="flex items-center gap-2 py-2.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    طباعة التقرير (PDF)
+                </button>
+                <button type="button" onclick="resetTab(1)" class="flex items-center gap-2 py-2.5 px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition">
+                    مسح / إعادة تعيين
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             التبويب (2): متوسط المواد المتشعبة
+        ========================================================== -->
+        <section id="tab-panel-2" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- 1. العلوم (الصفان 9 و 10) -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">١. مواد العلوم (الصفان 9 و 10)</h3>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-lg">المجموع ÷ 3</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الأحياء (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sci910-bio" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الفيزياء (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sci910-phy" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الكيمياء (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sci910-chem" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-center outline-none focus:border-brand-500">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 no-print">
+                        <button type="button" onclick="calcSci910()" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">احسب المتوسط</button>
+                        <button type="button" onclick="clearSection(['sci910-bio','sci910-phy','sci910-chem'], 'sci910-res')" class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">تفريغ</button>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">متوسط إتقان العلوم (9 - 10)</span>
+                        <span id="sci910-res" class="text-xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+
+                <!-- 2. العلوم (الصف 11) -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">٢. مواد العلوم (الصف 11)</h3>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-lg">المختارة ÷ عددها</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="sci11-chk-bio" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">الأحياء</span>
+                            <input type="number" step="0.01" min="0" max="100" id="sci11-bio" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="sci11-chk-chem" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">الكيمياء</span>
+                            <input type="number" step="0.01" min="0" max="100" id="sci11-chem" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="sci11-chk-phy" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">الفيزياء</span>
+                            <input type="number" step="0.01" min="0" max="100" id="sci11-phy" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="sci11-chk-env" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">علوم وبيئة</span>
+                            <input type="number" step="0.01" min="0" max="100" id="sci11-env" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 no-print">
+                        <button type="button" onclick="calcSelectedAvg([['sci11-chk-bio','sci11-bio'],['sci11-chk-chem','sci11-chem'],['sci11-chk-phy','sci11-phy'],['sci11-chk-env','sci11-env']], 'sci11-res')" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">احسب المتوسط</button>
+                        <button type="button" onclick="clearSection(['sci11-bio','sci11-chem','sci11-phy','sci11-env'], 'sci11-res')" class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">تفريغ</button>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">متوسط إتقان العلوم (11)</span>
+                        <span id="sci11-res" class="text-xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+
+                <!-- 3. الدراسات الاجتماعية (الصف 11) -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">٣. الدراسات الاجتماعية (الصف 11)</h3>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-lg">المختارة ÷ عددها</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <label class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="soc11-chk-wat" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700">هذا وطني</span>
+                            <input type="number" step="0.01" min="0" max="100" id="soc11-wat" data-save class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="soc11-chk-his" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700">التاريخ</span>
+                            <input type="number" step="0.01" min="0" max="100" id="soc11-his" data-save class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="soc11-chk-geo" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700">الجغرافيا</span>
+                            <input type="number" step="0.01" min="0" max="100" id="soc11-geo" data-save class="w-16 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 no-print">
+                        <button type="button" onclick="calcSelectedAvg([['soc11-chk-wat','soc11-wat'],['soc11-chk-his','soc11-his'],['soc11-chk-geo','soc11-geo']], 'soc11-res')" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">احسب المتوسط</button>
+                        <button type="button" onclick="clearSection(['soc11-wat','soc11-his','soc11-geo'], 'soc11-res')" class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">تفريغ</button>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">متوسط إتقان الدراسات (11)</span>
+                        <span id="soc11-res" class="text-xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+
+                <!-- 4. الرياضيات (الصف 11) -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">٤. الرياضيات (الصف 11)</h3>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-lg">المختارة ÷ عددها</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="math11-chk-adv" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">الرياضيات المتقدمة</span>
+                            <input type="number" step="0.01" min="0" max="100" id="math11-adv" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                        <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="math11-chk-bas" checked data-save class="w-4 h-4 accent-brand-600">
+                            <span class="text-xs font-bold text-slate-700 flex-1">الرياضيات الأساسية</span>
+                            <input type="number" step="0.01" min="0" max="100" id="math11-bas" data-save class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-sm font-bold text-center">
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3 no-print">
+                        <button type="button" onclick="calcSelectedAvg([['math11-chk-adv','math11-adv'],['math11-chk-bas','math11-bas']], 'math11-res')" class="flex-1 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition">احسب المتوسط</button>
+                        <button type="button" onclick="clearSection(['math11-adv','math11-bas'], 'math11-res')" class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">تفريغ</button>
+                    </div>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">متوسط إتقان الرياضيات (11)</span>
+                        <span id="math11-res" class="text-xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
+                <button type="button" onclick="window.print()" class="py-2.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition">طباعة الصفحة</button>
+                <button type="button" onclick="resetTab(2)" class="py-2.5 px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition">مسح / إعادة تعيين</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             التبويب (3): الإتقان على مستوى الصف والمدرسة
+        ========================================================== -->
+        <section id="tab-panel-3" class="tab-panel">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- مستوى الصف الواحد -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">١. الإتقان على مستوى الصف الواحد</h3>
+                        <select id="t3-grade" data-save class="rounded-lg border border-slate-300 px-3 py-1 text-xs font-bold bg-slate-50">
+                            <option value="الصف الخامس">الصف الخامس</option>
+                            <option value="الصف السادس">الصف السادس</option>
+                            <option value="الصف السابع">الصف السابع</option>
+                            <option value="الصف الثامن">الصف الثامن</option>
+                            <option value="الصف التاسع">الصف التاسع</option>
+                            <option value="الصف العاشر">الصف العاشر</option>
+                            <option value="الصف الحادي عشر">الصف الحادي عشر</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">التربية الإسلامية (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-isl" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">اللغة العربية (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-ara" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">اللغة الإنجليزية (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-eng" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الدراسات الاجتماعية - المتوسط (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-soc" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الرياضيات - المتوسط (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-math" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">العلوم - المتوسط (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" id="g-sci" data-save class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-brand-500">
+                        </div>
+                    </div>
+                    <button type="button" onclick="calcGradeMastery()" class="no-print w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm mb-3 transition">احسب نسبة الإتقان للصف</button>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">نسبة الإتقان للصف (المجموع ÷ 6)</span>
+                        <span id="t3-grade-res" class="text-2xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+
+                <!-- مستوى المدرسة -->
+                <div class="card-print bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="font-bold text-brand-800 text-base">٢. الإتقان على مستوى المدرسة</h3>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-lg">الصفوف المفعّلة ÷ عددها</span>
+                    </div>
+                    <div class="space-y-2 mb-4" id="school-grades-list">
+                        <!-- يتم توليده بواسطة JS أو كتابته مباشرة لسهولة الحفظ -->
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-5" checked data-save class="w-4 h-4 accent-brand-600"> الصف الخامس</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-5" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-6" checked data-save class="w-4 h-4 accent-brand-600"> الصف السادس</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-6" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-7" checked data-save class="w-4 h-4 accent-brand-600"> الصف السابع</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-7" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-8" checked data-save class="w-4 h-4 accent-brand-600"> الصف الثامن</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-8" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-9" checked data-save class="w-4 h-4 accent-brand-600"> الصف التاسع</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-9" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-10" checked data-save class="w-4 h-4 accent-brand-600"> الصف العاشر</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-10" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                        <div class="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input type="checkbox" id="sc-chk-11" checked data-save class="w-4 h-4 accent-brand-600"> الصف الحادي عشر</label>
+                            <input type="number" step="0.01" min="0" max="100" id="sc-val-11" data-save class="w-24 rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-bold text-center" placeholder="%">
+                        </div>
+                    </div>
+                    <button type="button" onclick="calcSchoolMastery()" class="no-print w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm mb-3 transition">احسب نسبة الإتقان للمدرسة</button>
+                    <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-800">نسبة الإتقان العامة للمدرسة</span>
+                        <span id="t3-school-res" class="text-2xl font-extrabold text-emerald-700 tabular-nums">0.00%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-6">
+                <button type="button" onclick="window.print()" class="py-2.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-sm transition">طباعة الصفحة</button>
+                <button type="button" onclick="resetTab(3)" class="py-2.5 px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm transition">مسح / إعادة تعيين</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="no-print text-center text-xs text-slate-500 py-4 border-t border-slate-200 bg-white mt-8">
+        مدرسة وادي بني جابر (١-١٢) — المديرية العامة للتعليم بمحافظة جنوب الشرقية — سلطنة عُمان
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'wbj_mastery_system_v1';
+
+        /* إظهار إشعار أنيق (بديل alert) */
+        function showToast(msg, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const colors = type === 'error'
+                ? 'bg-red-50 border-red-200 text-red-800'
+                : 'bg-emerald-50 border-emerald-200 text-emerald-800';
+            const el = document.createElement('div');
+            el.className = `border rounded-xl px-4 py-3 text-sm font-bold shadow-lg transition-all ${colors}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        /* التبديل بين التبويبات */
+        function switchTab(num) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`tab-panel-${num}`).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-slate-600 hover:bg-brand-50 hover:text-brand-700';
+            });
+            document.getElementById(`tab-btn-${num}`).className = 'tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all bg-brand-600 text-white shadow-sm';
+        }
+
+        /* تحديث شريط نسبة الإتقان والتدني تلقائياً حسب الصف */
+        function updateThresholdBanner() {
+            const grade = parseInt(document.getElementById('t1-grade').value, 10);
+            const textEl = document.getElementById('threshold-text');
+            const lowTextEl = document.getElementById('low-threshold-text');
+
+            if (grade >= 5 && grade <= 9) {
+                textEl.textContent = 'نسبة الإتقان هي (30 درجة فأعلى من أصل 40) في الاختبار النهائي (الدور الأول).';
+                lowTextEl.textContent = 'نسبة التدني هي (أقل من 30 درجة من أصل 40) في الاختبار النهائي (الدور الأول).';
+            } else {
+                textEl.textContent = 'نسبة الإتقان هي (45 درجة فأعلى من أصل 60) في الاختبار النهائي (الدور الأول).';
+                lowTextEl.textContent = 'نسبة التدني هي (أقل من 45 درجة من أصل 60) في الاختبار النهائي (الدور الأول).';
+            }
+        }
+
+        /* مزامنة العدد الإجمالي مع بطاقة التدني */
+        function syncTotalToLow(val) {
+            document.getElementById('t1-total-low').value = val;
+            saveData();
+        }
+
+        /* حساب نسبة الإتقان */
+        function calculateMastery() {
+            const total = parseFloat(document.getElementById('t1-total-mastery').value);
+            const achieved = parseFloat(document.getElementById('t1-achieved').value);
+            if (isNaN(total) || total <= 0) return showToast('يرجى إدخال العدد الإجمالي بشكل صحيح (أكبر من صفر).');
+            if (isNaN(achieved) || achieved < 0) return showToast('يرجى إدخال عدد الطلبة الحاصلين على درجة الإتقان.');
+            if (achieved > total) return showToast('عدد الحاصلين على الإتقان لا يمكن أن يتجاوز العدد الإجمالي!');
+
+            const pct = (achieved / total) * 100;
+            document.getElementById('t1-mastery-result').textContent = pct.toFixed(2) + '%';
+            document.getElementById('t1-mastery-bar').style.width = Math.min(pct, 100) + '%';
+            saveData();
+            return pct;
+        }
+
+        /* حساب نسبة التدني */
+        function calculateLow() {
+            const total = parseFloat(document.getElementById('t1-total-low').value);
+            const low = parseFloat(document.getElementById('t1-low').value);
+            if (isNaN(total) || total <= 0) return showToast('يرجى إدخال العدد الإجمالي في بطاقة التدني بشكل صحيح.');
+            if (isNaN(low) || low < 0) return showToast('يرجى إدخال عدد الطلبة المتدنين.');
+            if (low > total) return showToast('عدد الطلبة المتدنين لا يمكن أن يتجاوز العدد الإجمالي!');
+
+            const pct = (low / total) * 100;
+            document.getElementById('t1-low-result').textContent = pct.toFixed(2) + '%';
+            document.getElementById('t1-low-bar').style.width = Math.min(pct, 100) + '%';
+            saveData();
+            return pct;
+        }
+
+        /* التبويب 2: حساب متوسط العلوم (9-10) */
+        function calcSci910() {
+            const bio = parseFloat(document.getElementById('sci910-bio').value) || 0;
+            const phy = parseFloat(document.getElementById('sci910-phy').value) || 0;
+            const chem = parseFloat(document.getElementById('sci910-chem').value) || 0;
+            const avg = (bio + phy + chem) / 3;
+            document.getElementById('sci910-res').textContent = avg.toFixed(2) + '%';
+            saveData();
+        }
+
+        /* التبويب 2: حساب متوسط المواد المختارة */
+        function calcSelectedAvg(pairs, resultId) {
+            let sum = 0, count = 0;
+            pairs.forEach(([chkId, valId]) => {
+                if (document.getElementById(chkId).checked) {
+                    sum += parseFloat(document.getElementById(valId).value) || 0;
+                    count++;
+                }
+            });
+            if (count === 0) return showToast('يرجى تحديد مادة واحدة على الأقل.');
+            document.getElementById(resultId).textContent = (sum / count).toFixed(2) + '%';
+            saveData();
+        }
+
+        function clearSection(ids, resId) {
+            ids.forEach(id => document.getElementById(id).value = '');
+            document.getElementById(resId).textContent = '0.00%';
+            saveData();
+        }
+
+        /* التبويب 3: حساب إتقان الصف */
+        function calcGradeMastery() {
+            const ids = ['g-isl', 'g-ara', 'g-eng', 'g-soc', 'g-math', 'g-sci'];
+            let sum = 0;
+            ids.forEach(id => sum += parseFloat(document.getElementById(id).value) || 0);
+            document.getElementById('t3-grade-res').textContent = (sum / 6).toFixed(2) + '%';
+            saveData();
+        }
+
+        /* التبويب 3: حساب إتقان المدرسة */
+        function calcSchoolMastery() {
+            let sum = 0, count = 0;
+            for (let g = 5; g <= 11; g++) {
+                if (document.getElementById(`sc-chk-${g}`).checked) {
+                    const v = parseFloat(document.getElementById(`sc-val-${g}`).value);
+                    if (!isNaN(v)) {
+                        sum += v;
+                        count++;
+                    }
+                }
+            }
+            if (count === 0) return showToast('يرجى إدخال نسبة صف واحد مفعّل على الأقل.');
+            document.getElementById('t3-school-res').textContent = (sum / count).toFixed(2) + '%';
+            saveData();
+        }
+
+        /* إعادة تعيين كل تبويب */
+        function resetTab(num) {
+            const panel = document.getElementById(`tab-panel-${num}`);
+            panel.querySelectorAll('input[type="text"], input[type="number"]').forEach(inp => inp.value = '');
+            if (num === 1) {
+                document.getElementById('t1-year').value = '2026 / 2027 م';
+                document.getElementById('t1-mastery-result').textContent = '0.00%';
+                document.getElementById('t1-mastery-bar').style.width = '0%';
+                document.getElementById('t1-low-result').textContent = '0.00%';
+                document.getElementById('t1-low-bar').style.width = '0%';
+            } else if (num === 2) {
+                ['sci910-res', 'sci11-res', 'soc11-res', 'math11-res'].forEach(id => document.getElementById(id).textContent = '0.00%');
+            } else if (num === 3) {
+                document.getElementById('t3-grade-res').textContent = '0.00%';
+                document.getElementById('t3-school-res').textContent = '0.00%';
+            }
+            saveData();
+            showToast('تم تفريغ البيانات بنجاح.', 'success');
+        }
+
+        /* طباعة التقرير الرسمي بصيغة PDF عبر iframe مخفي (موثوق 100%) */
+        function printReportPDF() {
+            const teacher = document.getElementById('t1-teacher').value.trim() || '—';
+            const subject = document.getElementById('t1-subject').value.trim() || '—';
+            const gradeSelect = document.getElementById('t1-grade');
+            const gradeText = gradeSelect.options[gradeSelect.selectedIndex].text;
+            const semester = document.getElementById('t1-semester').value;
+            const year = document.getElementById('t1-year').value.trim() || '—';
+            const masteryNote = document.getElementById('threshold-text').textContent;
+            const lowNote = document.getElementById('low-threshold-text').textContent;
+
+            const totalM = document.getElementById('t1-total-mastery').value || '0';
+            const achieved = document.getElementById('t1-achieved').value || '0';
+            const totalL = document.getElementById('t1-total-low').value || '0';
+            const low = document.getElementById('t1-low').value || '0';
+
+            // حساب تلقائي إذا كان المستخدم قد أدخل أرقاماً
+            if (parseFloat(totalM) > 0 && achieved !== '') calculateMastery();
+            if (parseFloat(totalL) > 0 && low !== '') calculateLow();
+
+            const masteryRes = document.getElementById('t1-mastery-result').textContent;
+            const lowRes = document.getElementById('t1-low-result').textContent;
+
+            const reportHTML = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تقرير نسب الإتقان والتدني - ${subject}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        @page { size: A4 portrait; margin: 15mm; }
+        body { font-family: 'Tajawal', sans-serif; color: #1e293b; direction: rtl; margin: 0; padding: 0; }
+        .header { text-align: center; border-bottom: 3px double #1f6485; padding-bottom: 14px; margin-bottom: 22px; }
+        .header p { margin: 3px 0; font-size: 13pt; color: #334155; font-weight: 700; }
+        .header h1 { margin: 10px 0 0; font-size: 18pt; color: #1a4f6b; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #94a3b8; padding: 10px 14px; text-align: right; font-size: 12pt; }
+        th { background-color: #f1f5f9; color: #0f172a; width: 32%; font-weight: 700; }
+        .results-grid { display: flex; gap: 16px; margin: 22px 0; }
+        .box { flex: 1; border: 2px solid #cbd5e1; border-radius: 10px; padding: 16px; text-align: center; }
+        .box-green { border-color: #16a34a; background: #f0fdf4; }
+        .box-orange { border-color: #ea580c; background: #fff7ed; }
+        .box h3 { margin: 0 0 8px; font-size: 13pt; }
+        .box .big { font-size: 28pt; font-weight: 800; margin: 8px 0; }
+        .box-green .big { color: #15803d; }
+        .box-orange .big { color: #c2410c; }
+        .note { font-size: 10pt; color: #475569; margin-top: 8px; line-height: 1.5; }
+        .signatures { display: flex; justify-content: space-between; margin-top: 60px; padding: 0 20px; }
+        .sig-box { text-align: center; width: 40%; font-size: 12pt; font-weight: 700; }
+        .sig-line { margin-top: 40px; border-top: 1px dashed #64748b; padding-top: 6px; color: #64748b; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <p>سلطنة عُمان - وزارة التعليم</p>
+        <p>المديرية العامة للتعليم بمحافظة جنوب الشرقية</p>
+        <p>مدرسة وادي بني جابر (١-١٢)</p>
+        <h1>تقرير نسبة الإتقان والتدني على مستوى المادة</h1>
+    </div>
+
+    <table>
+        <tr><th>اسم المعلم / المعلمة</th><td>${teacher}</td></tr>
+        <tr><th>المادة الدراسية</th><td>${subject}</td></tr>
+        <tr><th>الصف الدراسي</th><td>${gradeText}</td></tr>
+        <tr><th>الفصل الدراسي</th><td>${semester}</td></tr>
+        <tr><th>العام الدراسي</th><td>${year}</td></tr>
+    </table>
+
+    <div class="results-grid">
+        <div class="box box-green">
+            <h3>نسبة الإتقان (الإجادة)</h3>
+            <div class="big">${masteryRes}</div>
+            <div>الحاصلون: ${achieved} من أصل ${totalM}</div>
+            <div class="note">${masteryNote}</div>
+        </div>
+        <div class="box box-orange">
+            <h3>نسبة التدني</h3>
+            <div class="big">${lowRes}</div>
+            <div>المتدنون: ${low} من أصل ${totalL}</div>
+            <div class="note">${lowNote}</div>
+        </div>
+    </div>
+
+    <div class="signatures">
+        <div class="sig-box">
+            معلم / معلمة المادة
+            <div class="sig-line">التوقيع: ........................</div>
+        </div>
+        <div class="sig-box">
+            مدير المدرسة
+            <div class="sig-line">التوقيع: ........................</div>
+        </div>
+    </div>
+</body>
+</html>`;
+
+            let iframe = document.getElementById('print-frame');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'print-frame';
+                iframe.style.position = 'fixed';
+                iframe.style.right = '0';
+                iframe.style.bottom = '0';
+                iframe.style.width = '0';
+                iframe.style.height = '0';
+                iframe.style.border = '0';
+                document.body.appendChild(iframe);
+            }
+            const doc = iframe.contentWindow.document;
+            doc.open();
+            doc.write(reportHTML);
+            doc.close();
+
+            setTimeout(() => {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+            }, 400);
+        }
+
+        /* الحفظ والاسترجاع التلقائي من localStorage */
+        function saveData() {
+            const data = {};
+            document.querySelectorAll('[data-save]').forEach(el => {
+                data[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                Object.keys(data).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    if (el.type === 'checkbox') el.checked = data[id];
+                    else el.value = data[id];
+                });
+            } catch (e) {}
+        }
+
+        /* ربط أحداث الحفظ عند التحميل */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            updateThresholdBanner();
+            document.querySelectorAll('[data-save]').forEach(el => {
+                el.addEventListener('input', saveData);
+                el.addEventListener('change', saveData);
+            });
+        });
+    </script>
+</body>
+</html>
